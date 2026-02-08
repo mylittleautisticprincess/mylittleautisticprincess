@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For My little autistic princess 💙</title>
+
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        background: linear-gradient(180deg, #dbeafe, #bfdbfe);
+        font-family: 'Comic Sans MS', cursive;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+    }
+
+    .container {
+        text-align: center;
+        padding: 20px;
+        z-index: 1;
+        position: relative;
+    }
+
+    img {
+        width: 220px;
+        border-radius: 20px;
+        margin-bottom: 20px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    }
+
+    h1, h2 {
+        color: #2563eb;
+    }
+
+    p {
+        color: #1e40af;
+    }
+
+    button {
+        padding: 15px 30px;
+        font-size: 20px;
+        border: none;
+        border-radius: 12px;
+        cursor: pointer;
+        margin: 10px;
+        transition: all 0.3s ease;
+    }
+
+    #yes {
+        background-color: #2563eb;
+        color: white;
+    }
+
+    #no {
+        background-color: #64748b;
+        color: white;
+    }
+
+    /* Hearts */
+    .heart {
+        position: fixed;
+        bottom: -10px;
+        color: #3b82f6;
+        animation: floatUp 3.5s ease-in forwards;
+        pointer-events: none;
+        z-index: 9999;
+    }
+
+    @keyframes floatUp {
+        0% {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        100% {
+            transform: translateY(-120vh);
+            opacity: 0;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container" id="step1">
+    <img src="5f9c506d-bab3-486d-9e39-2bf1f3b47396.png" alt="Cat pointing a gun">
+    <h1>will you be my valentine? 🥺💙</h1>
+
+    <button id="yes" onclick="sayYes()">Yes 💙</button>
+    <button id="no" onclick="growYes()">No 😢</button>
+</div>
+
+<script>
+let yesSize = 20;
+
+function growYes() {
+    yesSize += 10;
+    const yesBtn = document.getElementById("yes");
+    yesBtn.style.fontSize = yesSize + "px";
+    yesBtn.style.padding = (yesSize / 1.5) + "px";
+}
+
+function sayYes() {
+    document.body.innerHTML = `
+        <div class="container">
+            <h1>WAAAAAAAAAADHSDISQGDIDSDFSF 💖💖💖</h1>
+
+            <p id="para1" style="font-size:22px;">
+                made this just for you to show you my love this is all i can do for the moment because SOMEONE LIVES IN TAN TAN 
+                but i promise you i will try harder in the future i know this is not much and im sorry about that
+            </p>
+
+            <p id="para2" style="font-size:20px; display:none;">
+                You mean more to me than I ever know how to say. You're special to me. 
+                You're the only one I never get tired of talking to, the only one who crosses my mind constantly all day 
+                (it's annoying, I can’t get rid of you).
+                I saw something in you I can’t describe. Everything has been better since I met you.
+            </p>
+
+            <h2 id="finalText" style="display:none;">
+                i fucking hate the fact that this is all i can do so im so so so so so sorry but i promise i will
+                make it up to you in the future if you have the patience to tolerate me and my weirdness.
+                Sarah, I love you. Thank you for loving me in ways I thought I’d never deserve.
+                I will always love you — always, forever. 
+and i hope that one day you will care about me as much as i care about you MWAHHHHH💙🌹
+            </h2>
+        </div>
+    `;
+
+    setTimeout(heartFlood, 2000);
+}
+
+function heartFlood() {
+    for (let i = 0; i < 150; i++) {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "💙";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = (Math.random() * 25 + 20) + "px";
+        heart.style.animationDuration = (Math.random() * 1.5 + 2.5) + "s";
+        document.body.appendChild(heart);
+    }
+
+    setTimeout(() => {
+        document.getElementById("para1").style.display = "none";
+        document.getElementById("para2").style.display = "block";
+        document.getElementById("finalText").style.display = "block";
+    }, 2200);
+}
+</script>
+
+</body>
+</html>
